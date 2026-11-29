@@ -95,7 +95,7 @@ cp .env.example .env
 | `EMBEDDING_MODEL` | `text-embedding-3-small` | 임베딩 모델 |
 | `LLM_PROVIDER` | `openai` | `init_chat_model`에 전달하는 LLM 공급자 |
 | `LLM_MODEL` | `gpt-6-luna` | 답변 생성·쿼리 재작성·리랭킹·RAGAS 평가에 쓰는 LLM |
-| `REASONING_EFFORT` | `low` | 추론 강도 (`none` / `low` / `medium` / `high`) |
+| `REASONING_EFFORT` | `none` | 추론 강도. **`none`만 허용** (다른 값이면 서버 시작 시 오류) |
 | `POSTGRES_USER` / `POSTGRES_PASSWORD` / `POSTGRES_DB` | `postgres` | Docker Compose로 띄우는 PostgreSQL 계정·DB |
 | `POSTGRES_PORT` | `5432` | 호스트에 노출할 PostgreSQL 포트 |
 | `DATABASE_URL` | `postgresql+psycopg://postgres:postgres@localhost:5432/postgres` | 애플리케이션이 접속할 DB URL (위 값과 맞춰야 함) |
@@ -103,6 +103,11 @@ cp .env.example .env
 | `RECOMMEND_COLLECTION` | `product_catalog` | 실습 2 벡터 컬렉션 이름 |
 | `LOGGING_MODE` | `info` | 로그 레벨 (`info` / `debug`) |
 | `LOGGER_NAME` | `rag-api` | 기본 로거 이름 |
+
+> **LLM 출력 고정 설정**
+> 같은 입력에 대해 최대한 같은 결과가 나오도록 LLM은 `temperature=0`, `reasoning_effort=none`으로 고정합니다 (`shared/core/vector_store.py`의 `get_llm()`).
+> `gpt-6-luna`는 `reasoning_effort`가 `none`일 때만 `temperature=0`을 받고, `low` 이상이면 `temperature`는 기본값 1만 허용합니다(400 오류). 그래서 `REASONING_EFFORT`는 `none`만 허용합니다.
+> RAGAS 평가에서도 같은 LLM을 쓰며, RAGAS가 temperature를 덮어쓰지 않도록 `bypass_temperature=True`를 설정했습니다.
 
 ### 2-4. PostgreSQL + pgvector 실행 (Docker Compose)
 ```bash

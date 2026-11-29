@@ -23,6 +23,7 @@ def get_llm() -> BaseChatModel:
         model_provider=settings.LLM_PROVIDER,
         api_key=settings.API_KEY,
         reasoning_effort=settings.REASONING_EFFORT,
+        temperature=settings.LLM_TEMPERATURE,
     )
 
 

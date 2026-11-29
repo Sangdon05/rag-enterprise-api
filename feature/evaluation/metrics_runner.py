@@ -30,8 +30,8 @@ def run_ragas_metrics(collected_samples: list[dict]) -> list[dict]:
             "ground_truth": [s["ground_truth"] for s in collected_samples],
         }
     )
-    # gpt-5/o-series 등 reasoning 계열 모델은 temperature=1만 지원하므로,
-    # ragas가 temperature(0.01/0.3)와 n을 강제 설정하지 않도록 bypass 옵션을 사용
+    # get_llm()에 고정한 temperature=0을 평가 LLM에도 그대로 쓰기 위해,
+    # ragas가 temperature(0.01/0.3)와 n을 덮어쓰지 않도록 bypass 옵션을 사용
     evaluator_llm = LangchainLLMWrapper(
         get_llm(), bypass_temperature=True, bypass_n=True
     )
