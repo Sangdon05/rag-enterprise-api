@@ -1,7 +1,7 @@
 from fastapi import APIRouter
 
 from feature.recommend.catalog_loader import sync_korean_products
-from feature.recommend.hybird_rrf import hybrid_rrf_search
+from feature.recommend.hybrid_rrf import hybrid_rrf_search
 from feature.recommend.query_rewriter import rewrite_query_from_activity
 from feature.recommend.reranker import rerank_and_compress_candidates
 from feature.recommend.schemas import (
@@ -30,7 +30,7 @@ def hybrid_search_endpoint(req: HybridSearchRequest):
         keyword_query=req.query,
         semantic_query=req.query,
         bm25_weight=req.bm25_weight,
-        vector_weight=req.vector_wegith,
+        vector_weight=req.vector_weight,
         rrf_k=req.rrf_k,
         top_k=req.top_k,
         category=req.category,
@@ -63,7 +63,7 @@ def personalized_recommend_endpoint(req: PersonalizedRecommendRequest):
         max_budget=req.activity_log.max_budget,
     )
     recommendations = rerank_and_compress_candidates(
-        user_requst=req.user_request,
+        user_request=req.user_request,
         intent_summary=rewritten.intent_summary,
         hybrid_candidates=candidates,
         top_k=req.top_k,
@@ -73,5 +73,5 @@ def personalized_recommend_endpoint(req: PersonalizedRecommendRequest):
             "rewritten_queries": rewritten.model_dump(),
             "recommendations": recommendations,
         },
-        message="고객 활동 로그 기반 하이브리드 상품 추처이 완료되었습니다.",
+        message="고객 활동 로그 기반 하이브리드 상품 추천이 완료되었습니다.",
     )

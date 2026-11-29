@@ -16,7 +16,7 @@ def _fetch_existing_product_ids() -> set[str]:
     query = """SELECT e.cmetadata->>'product_id'
 FROM langchain_pg_embedding e
 JOIN langchain_pg_collection c ON e.collection_id = c.uuid
-WHERE c.name %s
+WHERE c.name = %s
 """
     existing: set[str] = set()
     try:

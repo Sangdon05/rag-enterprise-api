@@ -5,7 +5,7 @@ from langchain_core.output_parsers import StrOutputParser
 from langchain_core.prompts import ChatPromptTemplate
 
 from feature.evaluation.schemas import EvalQAItem
-from feature.recommend.hybird_rrf import hybrid_rrf_search, search_vector_catalog
+from feature.recommend.hybrid_rrf import hybrid_rrf_search, search_vector_catalog
 from feature.recommend.query_rewriter import rewrite_query_from_activity
 from feature.recommend.reranker import rerank_and_compress_candidates
 from feature.recommend.schemas import UserActivityLog
@@ -78,7 +78,7 @@ def collect_pipeline_outputs(pipeline_mode: str, top_k: int = 3) -> list[dict]:
                 recent_searches=item.activity_keywords,
                 clicked_products=[],
                 preferred_category=item.category,
-                max_budget=item.max_bugget,
+                max_budget=item.max_budget,
             )
             rewritten = rewrite_query_from_activity(item.question, log)
             candidates = hybrid_rrf_search(
@@ -91,7 +91,7 @@ def collect_pipeline_outputs(pipeline_mode: str, top_k: int = 3) -> list[dict]:
                 max_budget=log.max_budget,
             )
             reranked = rerank_and_compress_candidates(
-                user_requst=item.question,
+                user_request=item.question,
                 intent_summary=rewritten.intent_summary,
                 hybrid_candidates=candidates,
                 top_k=top_k,
@@ -99,10 +99,10 @@ def collect_pipeline_outputs(pipeline_mode: str, top_k: int = 3) -> list[dict]:
             contexts = [c["document"].page_content for c in candidates[:top_k]]
             answer = (
                 "\n".join(
-                    f"- {r['title']} (모델코드: {r['model_code']}, 가격: {r['price']:,}원: {r['compressed_spec']} / 추천사유: {r['recommend_reason']}"
+                    f"- {r['title']} (모델코드: {r['model_code']}, 가격: {r['price']:,}원): {r['compressed_spec']} / 추천사유: {r['recommend_reason']}"
                     for r in reranked
                 )
-                or "조검에 맞는 추천 상품이 없습니다."
+                or "조건에 맞는 추천 상품이 없습니다."
             )
 
         collected.append(

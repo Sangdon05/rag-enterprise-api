@@ -9,7 +9,7 @@ T = TypeVar("T")
 class APIResponse[T](BaseModel):
     success: bool = Field(description="처리 성공/실패 여부")
     code: str | None = Field(
-        None, description="비즈니스 식별 코드 (성공 시 OK, 실패 시 에러코드"
+        None, description="비즈니스 식별 코드 (성공 시 OK, 실패 시 에러코드)"
     )
     message: str | None = Field(None, description="성공 또는 실패 시 설명")
     errors: dict[str, list[str]] | list[str] | Any | None = Field(

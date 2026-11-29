@@ -15,14 +15,14 @@ WHERE c.name = %s AND e.cmetadata->>'doc_id' = %s
     existing: set[str] = set()
     try:
         with get_raw_db_connection() as conn, conn.cursor() as cur:
-            cur.excute(query, (settings.CHATBOT_COLLECTION, doc_id))
+            cur.execute(query, (settings.CHATBOT_COLLECTION, doc_id))
             existing = {row[0] for row in cur.fetchall() if row[0]}
     except Exception as exc:  # noqa: BLE001
         logger.debug("기존 해시 조회 스킵: %s", exc)
     return existing
 
 
-def index_policy_dcument(
+def index_policy_document(
     file_path: str,
     doc_id: str,
     department: str,
@@ -45,7 +45,7 @@ def index_policy_dcument(
         ]
         vector_store.add_documents(new_chunks, ids=custom_ids)
         logger.info(
-            "[%s] 신규 청크 %d건 적제 완료 (스킵: %d건)",
+            "[%s] 신규 청크 %d건 적재 완료 (스킵: %d건)",
             doc_id,
             len(new_chunks),
             skipped_count,
@@ -56,5 +56,5 @@ def index_policy_dcument(
         "department": department,
         "total_chunks": len(chunks),
         "inserted_chunks": len(new_chunks),
-        "skpped_chunks": skipped_count,
+        "skipped_chunks": skipped_count,
     }

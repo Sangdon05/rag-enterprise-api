@@ -2,12 +2,12 @@ from pydantic import BaseModel, Field
 
 
 class KoreanProductMetadata(BaseModel):
-    product_id: str = Field(description="상품 고유 SKU (예: SKU-0193-16ZD90SP")
-    model_code: str = Field(description="제조사 세부 모델코드 (예: 16ZD90SP-KR0193")
+    product_id: str = Field(description="상품 고유 SKU (예: SKU-0193-16ZD90SP)")
+    model_code: str = Field(description="제조사 세부 모델코드 (예: 16ZD90SP-KR0193)")
     title: str = Field(description="한국어 상품명 전체")
     brand: str = Field(description="브랜드명 (예: LG전자, ASUS, Apple, DELL)")
     category: str = Field(
-        description="카테고리 (예: 노트북, 모니터, 키보드, 마우스, 오디오, 테블릿, 외장SSD, 도킹스테이션)"
+        description="카테고리 (예: 노트북, 모니터, 키보드, 마우스, 오디오, 태블릿, 외장SSD, 도킹스테이션)"
     )
     price: int = Field(description="판매 가격 (원)")
 
@@ -31,7 +31,7 @@ class UserActivityLog(BaseModel):
             "LG전자 그램 프로 16 [16ZD90SP-KR0193]",
             "ASUS ROG 제피러스 G16 [GU605MV-KR0057]",
         ],
-        description="최근 클릭하여 상ㅅ페이지를 조회한 상품명 목록",
+        description="최근 클릭하여 상세페이지를 조회한 상품명 목록",
     )
     preferred_category: str | None = Field(
         default="노트북", description="관심 카테고리 필터 (선택)"
@@ -45,9 +45,9 @@ class HybridSearchRequest(BaseModel):
     query: str = Field(
         default="16ZD90SP-KR0193 코어 울트라7 64GB 노트북", description="검색 질의"
     )
-    category: str | None = Field(default="노트북", description="카테고리 필터 (선태)")
-    bm25_weight: float = Field(default=0.6, ge=0.0, le=1.0, description="BM25 가중치)")
-    vector_wegith: float = Field(
+    category: str | None = Field(default="노트북", description="카테고리 필터 (선택)")
+    bm25_weight: float = Field(default=0.6, ge=0.0, le=1.0, description="BM25 가중치")
+    vector_weight: float = Field(
         default=0.4, ge=0.0, le=1.0, description="Vector 가중치"
     )
     rrf_k: int = Field(default=60, ge=1, le=100, description="RRF 완충 상수 K")
@@ -65,7 +65,7 @@ class PersonalizedRecommendRequest(BaseModel):
 
 class RewrittenQueryOutput(BaseModel):
     keyword_query: str = Field(
-        description="BM25 검색에 최적화된 모델코드/브랜드/스팩 중심 공백 구분 키워드"
+        description="BM25 검색에 최적화된 모델코드/브랜드/스펙 중심 공백 구분 키워드"
     )
     semantic_query: str = Field(
         description="PGVector 검색에 최적화된 사용 목적/리뷰 감성 중심 서술형 질의"
@@ -80,11 +80,11 @@ class RerankedItem(BaseModel):
     relevance_score: float = Field(
         description="고객 구매 의도와의 적합도 점수 (0.0 ~ 1.0)"
     )
-    compressed_spec: str = Field("원본 스팩과 설명에서 추출한 핵심 요약 (1문장)")
-    recommend_reason: str = Field("고객 활동 로그 및 리뷰와 연결된 맞춤형 추천 사유")
+    compressed_spec: str = Field(description="원본 스펙과 설명에서 추출한 핵심 요약 (1문장)")
+    recommend_reason: str = Field(description="고객 활동 로그 및 리뷰와 연결된 맞춤형 추천 사유")
 
 
 class RerankOutput(BaseModel):
     selected_items: list[RerankedItem] = Field(
-        description="적합도 순으로 재정렬된 최종 추처 상품 목록"
+        description="적합도 순으로 재정렬된 최종 추천 상품 목록"
     )

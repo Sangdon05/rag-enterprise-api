@@ -25,7 +25,7 @@ def get_golden_dataset_endpoint():
 def run_evaluation_endpoint(req: RunEvaluationRequest):
     data = evaluate_single_pipeline(req.pipeline_mode, req.score_threshold_for_failure)
     return APIResponse.ok(
-        data=data, message="RAGS 정량 평가 및 실패 원일 진단이 완료되었습니다."
+        data=data, message="RAGAS 정량 평가 및 실패 원인 진단이 완료되었습니다."
     )
 
 

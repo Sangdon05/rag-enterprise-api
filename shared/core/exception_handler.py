@@ -9,7 +9,7 @@ from shared.core.schemas import APIResponse
 logger = get_logger(__name__)
 
 
-def register_exception_halders(app: FastAPI) -> None:
+def register_exception_handlers(app: FastAPI) -> None:
     @app.exception_handler(SharedException)
     async def shared_exception_handler(request: Request, exc: SharedException):
         logger.warning(

@@ -16,7 +16,7 @@ RERANK_PROMPT = """당신은 초개인화 IT·가전 상품 리랭커(Re-ranker)
 
 
 def rerank_and_compress_candidates(
-    user_requst: str,
+    user_request: str,
     intent_summary: str,
     hybrid_candidates: list[dict],
     top_k: int = 3,
@@ -50,7 +50,7 @@ def rerank_and_compress_candidates(
         RerankOutput,
         chain.invoke(
             {
-                "user_request": user_requst,
+                "user_request": user_request,
                 "intent_summary": intent_summary,
                 "candidates_text": "\n\n".join(formatted),
             }

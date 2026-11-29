@@ -58,7 +58,7 @@ def hybrid_rrf_search(
         registry[pid] = {
             "document": doc,
             "bm25_rank": rank,
-            "bm25_rw_score": round(float(raw_score), 4),
+            "bm25_raw_score": round(float(raw_score), 4),
             "vector_rank": None,
             "vector_raw_score": 0.0,
             "rrf_score": bm25_weight * (1.0 / (rrf_k + rank)),
@@ -79,7 +79,7 @@ def hybrid_rrf_search(
                 "document": doc,
                 "bm25_rank": None,
                 "bm25_raw_score": 0.0,
-                "vector_rak": rank,
+                "vector_rank": rank,
                 "vector_raw_score": round(float(raw_score), 4),
                 "rrf_score": addition,
             }

@@ -22,7 +22,7 @@ def tokenize_korean_catalog(text: str) -> list[str]:
     return tokens
 
 
-def fetch_filterd_catalog_docs(
+def fetch_filtered_catalog_docs(
     category: str | None = None,
     max_budget: int | None = None,
 ) -> list[Document]:
@@ -50,7 +50,7 @@ def search_bm25_catalog(
     category: str | None = None,
     max_budget: int | None = None,
 ) -> list[tuple[Document, float]]:
-    docs = fetch_filterd_catalog_docs(category=category, max_budget=max_budget)
+    docs = fetch_filtered_catalog_docs(category=category, max_budget=max_budget)
     if not docs:
         return []
     tokenized_corpus = [tokenize_korean_catalog(doc.page_content) for doc in docs]

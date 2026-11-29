@@ -13,7 +13,7 @@ def diagnose_sample_failure(
         failure_type = "RETRIEVAL_FAILURE"
         if cr < threshold:
             prescription = (
-                "정답 상품이 1차 검색에서 누락되었습니다.(Low Recall)."
+                "정답 상품이 1차 검색에서 누락되었습니다(Low Recall). "
                 "모델코드(예: 16ZD90SP-KR0193) 매칭을 위해 BM25 가중치를 높이거나 카테고리·예산 Pre-filtering을 적용하세요."
             )
         else:
@@ -35,7 +35,7 @@ def diagnose_sample_failure(
         )
     else:
         failure_type = "PASS"
-        prescription = "검색 및 생성 품질이 모두 목표 기준치를 중족합니다."
+        prescription = "검색 및 생성 품질이 모두 목표 기준치를 충족합니다."
 
     return SampleEvaluationResult(
         question_id=scored_sample["question_id"],

@@ -6,14 +6,14 @@ from pydantic import BaseModel, Field
 class EvalQAItem(BaseModel):
     question_id: str = Field(description="평가 문항 고유 ID (예: QA-001)")
     query_type: Literal["exact_keyword", "single_hop", "multi_hop"] = Field(
-        description="질의 유형 (고유모델코드/ 단순조건 / 복합스팩·예산추론"
+        description="질의 유형 (고유모델코드 / 단순조건 / 복합스펙·예산추론)"
     )
     question: str = Field(description="평가용 사용자 질문")
     ground_truth: str = Field(
         description="korean_products.json에 기반한 모범 정답 (Reference)"
     )
     category: str | None = Field(None, description="대상 카테고리")
-    max_bugget: int | None = Field(None, description="예산 상환 (원)")
+    max_budget: int | None = Field(None, description="예산 상한 (원)")
     activity_keywords: list[str] = Field(
         default_factory=list, description="고객 최근 검색어 로그"
     )
@@ -43,6 +43,6 @@ class SampleEvaluationResult(BaseModel):
     faithfulness: float
     answer_relevancy: float
     failure_type: str = Field(
-        description="PASS / RETRIEVAL_FAILURE / HYLLUCINATION / IRRELEVANT_ANSWER"
+        description="PASS / RETRIEVAL_FAILURE / HALLUCINATION_FAILURE / IRRELEVANT_ANSWER"
     )
     prescription: str = Field(description="자동 진단된 엔지니어링 처방전")

@@ -2,15 +2,15 @@ from pydantic import BaseModel, Field
 
 
 class PolicyMetadata(BaseModel):
-    doc_id: str = Field(description="원본 문서 고유 식별자 (예: hr_policy_2026")
+    doc_id: str = Field(description="원본 문서 고유 식별자 (예: hr_policy_2026)")
     department: str = Field(description="소관 부서 (예: 인사팀, 정보보안팀)")
     page: int = Field(default=1, description="원본 문서 페이지 번호")
     chunk_index: int = Field(description="문서 내 청크 순번")
     content_hash: str = Field(description="증분 인덱싱 판별을 위한 SHA-256 해시값")
 
 
-class ChunkPreviewReqeust(BaseModel):
-    file_path: str = Field(default="data/hr_policy.txt", description="대산 문서 경로")
+class ChunkPreviewRequest(BaseModel):
+    file_path: str = Field(default="data/hr_policy.txt", description="대상 문서 경로")
     small_chunk_size: int = Field(default=100, ge=50, le=1000)
     large_chunk_size: int = Field(default=500, ge=100, le=2000)
     chunk_overlap: int = Field(default=50, ge=0, le=500)

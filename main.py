@@ -7,7 +7,7 @@ from feature.chatbot.router import router as chatbot_router
 from feature.evaluation.router import router as evaluation_router
 from feature.recommend.router import router as recommend_router
 from shared.core.config import settings
-from shared.core.exception_handler import register_exception_halders
+from shared.core.exception_handler import register_exception_handlers
 from shared.core.logger import get_logger
 from shared.core.vector_store import get_vector_store
 
@@ -31,7 +31,7 @@ def _prepare_sample_data() -> None:
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    logger.info("애플리케이션 시작: 샘플 데이터 생성 및 PGVector 걸렉션 초기화 중..")
+    logger.info("애플리케이션 시작: 샘플 데이터 생성 및 PGVector 컬렉션 초기화 중..")
     _prepare_sample_data()
     get_vector_store(settings.CHATBOT_COLLECTION)
     get_vector_store(settings.RECOMMEND_COLLECTION)
@@ -47,7 +47,7 @@ app = FastAPI(
     lifespan=lifespan,
 )
 
-register_exception_halders(app)
+register_exception_handlers(app)
 
 app.include_router(chatbot_router)
 app.include_router(recommend_router)
